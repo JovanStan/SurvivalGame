@@ -1,7 +1,6 @@
 ﻿1. Improve snapping when building structures
 3. Storage chest
 4. Temperature stat
-5. Bandage item for healing
 6. Spear for hunting
 6. Crafting station
 7. Level up system

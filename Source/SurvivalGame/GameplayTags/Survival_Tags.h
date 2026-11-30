@@ -19,6 +19,11 @@ namespace Survival_Tags
 		UE_DECLARE_GAMEPLAY_TAG_EXTERN(Pickaxe);
 	}
 	
+	namespace Healing
+	{
+		UE_DECLARE_GAMEPLAY_TAG_EXTERN(Bandage);
+	}
+	
 	namespace Food
 	{
 		UE_DECLARE_GAMEPLAY_TAG_EXTERN(Banana);

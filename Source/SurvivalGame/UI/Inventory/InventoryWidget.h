@@ -30,7 +30,7 @@ public:
 	UFUNCTION(BlueprintImplementableEvent)
 	void SetSelected();
 	
-	void ShowItemInfo(FItemData ItemHovered, bool bShowAmount);
+	void ShowItemInfo(FItemData ItemHovered, bool bShowAmount, bool bShowDurability);
 	void HideItemInfo();
 	void HandleSlotHovered(const FItemData& ItemHovered);
 	void HandleCraftingSlotHovered(const FItemData& ItemHovered);

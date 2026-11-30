@@ -27,15 +27,28 @@ void UInventoryWidget::NativeConstruct()
 	UpdateInventory();
 }
 
-void UInventoryWidget::ShowItemInfo(FItemData ItemHovered, bool bShowAmount)
+void UInventoryWidget::ShowItemInfo(FItemData ItemHovered, bool bShowAmount, bool bShowDurability)
 {
 	FFormatNamedArguments Args;
 	Args.Add(TEXT("Name"), FText::FromString(ItemHovered.Name));
 	Args.Add(TEXT("Amount"), ItemHovered.Amount);
-
-	const FText Result = bShowAmount
+	if (ItemHovered.Durability.IsSet())
+	{
+		Args.Add(TEXT("Durability"), ItemHovered.Durability.GetValue());
+	}
+	
+	FText Result = bShowAmount
 		? FText::Format(NSLOCTEXT("Inventory", "ItemInfoAmount", "{Name}: {Amount}"), Args)
 		: FText::FromString(ItemHovered.Name);
+	
+	if (ItemHovered.Durability.IsSet() && bShowDurability)
+	{
+		const FText DurabilityLine = FText::Format(
+		   NSLOCTEXT("Inventory", "ItemInfoDurability", "Durability: {Durability}"), Args);
+
+		Result = FText::Format(
+			NSLOCTEXT("Inventory", "ItemInfoWithDurability", "{0}\n{1}"), Result, DurabilityLine);
+	}
 
 	ItemInfoText->SetText(Result);
 	TooltipPosition(); 
@@ -119,12 +132,12 @@ void UInventoryWidget::UpdateInventory()
 
 void UInventoryWidget::HandleSlotHovered(const FItemData& ItemHovered)
 {
-	ShowItemInfo(ItemHovered, true);
+	ShowItemInfo(ItemHovered, true, true);
 }
 
 void UInventoryWidget::HandleCraftingSlotHovered(const FItemData& ItemHovered)
 {
-	ShowItemInfo(ItemHovered, false);
+	ShowItemInfo(ItemHovered, false, false);
 }
 
 void UInventoryWidget::DisplayCraftingResources(TArray<FRecipe> Resources, FItemData ItemToCraft)

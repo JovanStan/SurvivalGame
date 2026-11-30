@@ -14,6 +14,11 @@ namespace Survival_Tags
 		UE_DEFINE_GAMEPLAY_TAG(Pickaxe, "SurvivalTags.Tools.Pickaxe")
 	}
 	
+	namespace Healing
+	{
+		UE_DEFINE_GAMEPLAY_TAG(Bandage, "SurvivalTags.Healing.Bandage")
+	}
+	
 	namespace Food
 	{
 		UE_DEFINE_GAMEPLAY_TAG(Banana, "SurvivalTags.Food.Banana")
