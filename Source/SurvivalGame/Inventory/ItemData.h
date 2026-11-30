@@ -51,10 +51,15 @@ struct FItemData : public FTableRowBase
 	bool bCanCraft = false;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	FGameplayTag ItemTag;
+	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	TArray<FRecipe> ResourcesNeeded;
+	
+	// This item variable are optional because they are not required for every item
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	TOptional<float> CookingTime;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	TOptional<FDataTableRowHandle> CookedItem;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	TOptional<int32> Durability;
 };

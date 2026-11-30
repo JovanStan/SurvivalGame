@@ -74,25 +74,33 @@ void UItemActionComponent::OnNotifyBegin(FName NotifyName, const FBranchingPoint
 	ObjectTypes.Add(UEngineTypes::ConvertToObjectType(ECC_Pawn));
 	if (!UCommonFunctions::DoSphereTraceForObjects(SurvivalCharacter, ObjectTypes, HitResult)) return;
 	
-	if (HitResult.bBlockingHit)
+	if (InventoryComponent->EquippedItem.Durability.IsSet() && InventoryComponent->EquippedItem.Durability.GetValue() > 1)
 	{
-		// This is for chopping a tree, because trees are Foliage Instanced Static Meshes
-		if (HitResult.GetComponent()->Implements<UFoliageInterface>() && InventoryComponent->EquippedItem.ItemTag == Survival_Tags::Tools::Axe)
+		--InventoryComponent->EquippedItem.Durability.GetValue();
+		if (HitResult.bBlockingHit)
 		{
-			IFoliageInterface::Execute_Chop(HitResult.GetComponent(), 10.f, HitResult);
-			if (TreeHitSound) UGameplayStatics::PlaySoundAtLocation(GetWorld(), TreeHitSound, HitResult.ImpactPoint);
-			if (TreeHitEffect) UNiagaraFunctionLibrary::SpawnSystemAtLocation(GetWorld(), TreeHitEffect, HitResult.ImpactPoint);
-			return;
-		}
+			// This is for chopping a tree, because trees are Foliage Instanced Static Meshes
+			if (HitResult.GetComponent()->Implements<UFoliageInterface>() && InventoryComponent->EquippedItem.ItemTag == Survival_Tags::Tools::Axe)
+			{
+				IFoliageInterface::Execute_Chop(HitResult.GetComponent(), 10.f, HitResult);
+				if (TreeHitSound) UGameplayStatics::PlaySoundAtLocation(GetWorld(), TreeHitSound, HitResult.ImpactPoint);
+				if (TreeHitEffect) UNiagaraFunctionLibrary::SpawnSystemAtLocation(GetWorld(), TreeHitEffect, HitResult.ImpactPoint);
+				return;
+			}
 		
-		// This is for mining rock, because rocks are Resource items (can be done the same for a tree, but it's much simpler with foliage static meshes)
-		if (HitResult.GetActor() && InventoryComponent->EquippedItem.ItemTag == Survival_Tags::Tools::Pickaxe)
-		{
-			const FDamageEvent DamageEvent;
-			HitResult.GetActor()->TakeDamage(10.f, DamageEvent, SurvivalCharacter->GetController(), SurvivalCharacter);
-			if (RockHitSound) UGameplayStatics::PlaySoundAtLocation(GetWorld(), RockHitSound, HitResult.ImpactPoint);
-			if (RockHitEffect) UNiagaraFunctionLibrary::SpawnSystemAtLocation(GetWorld(), RockHitEffect, HitResult.ImpactPoint);
+			// This is for mining rock, because rocks are Resource items (can be done the same for a tree, but it's much simpler with foliage static meshes)
+			if (HitResult.GetActor() && InventoryComponent->EquippedItem.ItemTag == Survival_Tags::Tools::Pickaxe)
+			{
+				const FDamageEvent DamageEvent;
+				HitResult.GetActor()->TakeDamage(10.f, DamageEvent, SurvivalCharacter->GetController(), SurvivalCharacter);
+				if (RockHitSound) UGameplayStatics::PlaySoundAtLocation(GetWorld(), RockHitSound, HitResult.ImpactPoint);
+				if (RockHitEffect) UNiagaraFunctionLibrary::SpawnSystemAtLocation(GetWorld(), RockHitEffect, HitResult.ImpactPoint);
+			}
 		}
+	}
+	else
+	{
+		UCommonFunctions::RemoveEquippedItemAndUpdate(SurvivalCharacter);
 	}
 }
 

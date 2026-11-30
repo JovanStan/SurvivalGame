@@ -1,2 +1,18 @@
-﻿2. Add more items for crafting (more tools, armor, more food)
-4. Improve snapping when building structures
+﻿1. Improve snapping when building structures
+3. Storage chest
+4. Temperature stat
+5. Bandage item for healing
+6. Spear for hunting
+6. Crafting station
+7. Level up system
+8. Add Door opening function
+9. Animals for Hunting that drop meat
+10. Map and compass
+11. Bow and arrows
+
+
+// Core gameplay systems
+1. Save system
+2. Sound
+3. Tutorials for the first time using items
+4. Main menu
